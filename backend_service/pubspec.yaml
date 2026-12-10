@@ -1,0 +1,23 @@
+name: qr_login_backend
+description: >-
+  Backend service for Project 06 - QR Login. Creates short-lived QR login
+  sessions, validates scans from the mobile app, records approval/rejection
+  decisions atomically and confirms the login to the waiting browser.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  crypto: ^3.0.7
+  qr: ^3.0.2
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+  shelf_static: ^1.1.3
+  sqlite3: ^3.5.2
+
+dev_dependencies:
+  http: ^1.6.0
+  lints: ^6.0.0
+  test: ^1.26.0

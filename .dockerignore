@@ -1,0 +1,7 @@
+**/.dart_tool
+**/build
+**/data
+**/*.db*
+**/.git
+flutter_app
+tools

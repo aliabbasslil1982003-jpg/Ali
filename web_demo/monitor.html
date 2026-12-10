@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>مراقبة الأحداث الأمنية · QR Login</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/monitor.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span class="brand-text"><strong>مراقبة الأحداث الأمنية</strong><small>Security Audit Monitor</small></span>
+    </a>
+    <span class="chip" id="mon-chip" data-state="unknown"><span class="dot"></span><span id="mon-text">غير متصل</span></span>
+  </header>
+
+  <main class="monitor">
+    <section class="card">
+      <h2>مفتاح المشرف</h2>
+      <p class="muted">يُطبع مفتاح المشرف في نافذة الخادم عند التشغيل (Admin key). يُحفظ في هذه الجلسة فقط.</p>
+      <form class="key-form" id="key-form">
+        <input id="key-input" type="password" autocomplete="off" placeholder="Admin key" aria-label="مفتاح المشرف">
+        <button class="btn btn-primary" type="submit">عرض الأحداث</button>
+      </form>
+    </section>
+
+    <section class="card" id="stats-card" hidden>
+      <h2>إحصاءات الجلسات</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="card" id="events-card" hidden>
+      <h2>آخر الأحداث</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>الوقت</th><th>الخطورة</th><th>الحدث</th><th>الجلسة</th><th>IP</th><th>تفاصيل</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

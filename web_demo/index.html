@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060d1a">
+  <meta name="description" content="بوابة تجريبية لتسجيل الدخول باستخدام رمز QR مؤقت يتم تأكيده من تطبيق الهاتف — مشروع رقم 6">
+  <title>بوابة الدخول الآمن · QR Login</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="الصفحة الرئيسية">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span class="brand-text">
+        <strong>بوابة الدخول الآمن</strong>
+        <small>SecureGate · QR Login Demo</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="chip" id="conn-chip" data-state="unknown">
+        <span class="dot"></span><span id="conn-text">جاري فحص الخادم…</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="layout" id="main">
+    <!-- ===================== Hero / welcome ===================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <span class="eyebrow">مشروع رقم 6 · أمن المعلومات</span>
+      <h1 id="hero-title">سجّل دخولك <span class="grad">بدون كلمة مرور</span><br>بمسحة واحدة من هاتفك</h1>
+      <p class="lead">
+        يعرض المتصفح رمزاً مؤقتاً صالحاً لمرة واحدة، يمسحه تطبيق الهاتف الموثَّق، ثم تؤكد الموافقة
+        فيتحقق الخادم من كل خطوة قبل أن يمنح هذا المتصفح جلسة دخول.
+      </p>
+      <ul class="features">
+        <li>
+          <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg></span>
+          <div><strong>رمز قصير العمر</strong><span>ينتهي تلقائياً بعد <b id="ttl-label">90</b> ثانية</span></div>
+        </li>
+        <li>
+          <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>
+          <div><strong>استخدام لمرة واحدة</strong><span>لا يمكن إعادة استخدام الرمز بعد مسحه</span></div>
+        </li>
+        <li>
+          <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10M7 12h6M5 4h14a1 1 0 0 1 1 1v11l-4 4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg></span>
+          <div><strong>مطابقة الرقم</strong><span>تختار على الهاتف الرقم الظاهر هنا لمنع الموافقة الخاطئة</span></div>
+        </li>
+        <li>
+          <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/></svg></span>
+          <div><strong>قرار الخادم هو الفيصل</strong><span>تحقق ذري من الحالة والصلاحية والملكية</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== Login card ===================== -->
+    <section class="card login-card" id="login-card" aria-labelledby="card-title" aria-live="polite">
+
+      <!-- idle -->
+      <div class="view" id="view-idle" data-active="true">
+        <div class="card-head">
+          <span class="badge-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>
+          </span>
+          <h2 id="card-title">تسجيل الدخول</h2>
+          <p class="muted">الطريقة الموصى بها على الأجهزة المشتركة أو غير الموثوقة.</p>
+        </div>
+        <button class="btn btn-primary btn-lg" id="btn-start" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8"/></svg>
+          تسجيل الدخول باستخدام QR
+        </button>
+        <div class="divider"><span>كيف يعمل؟</span></div>
+        <ol class="steps">
+          <li><span>1</span>افتح تطبيق <b>دخول آمن QR</b> وسجّل دخولك فيه.</li>
+          <li><span>2</span>اضغط «مسح رمز QR» ووجّه الكاميرا نحو الرمز.</li>
+          <li><span>3</span>اختر الرقم المطابق ثم وافق — سيدخل هذا المتصفح تلقائياً.</li>
+        </ol>
+        <p class="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/></svg>
+          لن تُكتب أي كلمة مرور على هذا الجهاز، ولا يحتوي الرمز على أي سر دائم.
+        </p>
+      </div>
+
+      <!-- loading -->
+      <div class="view" id="view-loading">
+        <div class="center-block">
+          <div class="spinner" aria-hidden="true"></div>
+          <h3>جاري إنشاء جلسة آمنة…</h3>
+          <p class="muted">يولّد الخادم معرّفاً عشوائياً ورمزاً مؤقتاً لهذه الجلسة.</p>
+        </div>
+      </div>
+
+      <!-- QR displayed -->
+      <div class="view" id="view-qr">
+        <div class="qr-head">
+          <h3>امسح الرمز بتطبيق الهاتف</h3>
+          <span class="status-pill" id="qr-pill"><span class="pulse"></span><span id="qr-pill-text">بانتظار المسح…</span></span>
+        </div>
+        <div class="qr-stage" id="qr-stage">
+          <div class="qr-frame">
+            <img id="qr-img" alt="رمز QR لتسجيل الدخول — يُمسح بتطبيق الهاتف" width="280" height="280">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <span class="scanline" aria-hidden="true"></span>
+          </div>
+          <div class="qr-overlay" id="qr-overlay" hidden>
+            <div class="match">
+              <span class="match-label">اختر هذا الرقم في تطبيقك</span>
+              <span class="match-code" id="match-code">--</span>
+              <span class="match-device" id="match-device"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي">
+          <div class="timer-row">
+            <span class="muted">الوقت المتبقي</span>
+            <span class="timer-value" id="timer-value">01:30</span>
+          </div>
+          <div class="progress"><span class="progress-bar" id="progress-bar"></span></div>
+        </div>
+
+        <div class="waiting" id="waiting-box">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="waiting-text">افتح التطبيق على هاتفك واضغط «مسح رمز QR».</span>
+        </div>
+
+        <div class="row-actions">
+          <button class="btn btn-ghost" id="btn-refresh" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+            رمز جديد
+          </button>
+          <button class="btn btn-ghost" id="btn-cancel" type="button">إلغاء</button>
+        </div>
+        <p class="session-ref">معرّف الجلسة: <code id="session-ref">—</code> · <span id="transport">SSE</span></p>
+      </div>
+
+      <!-- approved → redeeming -->
+      <div class="view" id="view-redeem">
+        <div class="center-block">
+          <div class="result-ico ok" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h3>تمت الموافقة من الهاتف</h3>
+          <p class="muted">جاري استلام تأكيد المصادقة من الخادم وإنشاء جلسة هذا المتصفح…</p>
+          <div class="spinner small" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- terminal states -->
+      <div class="view" id="view-result">
+        <div class="center-block">
+          <div class="result-ico" id="result-ico" aria-hidden="true"></div>
+          <h3 id="result-title"></h3>
+          <p class="muted" id="result-text"></p>
+          <button class="btn btn-primary" id="btn-retry" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+            <span id="btn-retry-text">إنشاء رمز جديد</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Logged-in dashboard ===================== -->
+    <section class="card dashboard" id="dashboard" hidden aria-labelledby="dash-title">
+      <div class="dash-head">
+        <div class="result-ico ok big" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <div>
+          <span class="eyebrow ok">تم تسجيل الدخول بنجاح</span>
+          <h2 id="dash-title">مرحباً، <span id="dash-name">—</span></h2>
+          <p class="muted">تمت المصادقة عبر رمز QR مؤقت ووافقت عليها من هاتفك.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>طريقة الدخول</dt><dd>رمز QR مؤقت، وموافقة الهاتف، ومطابقة الرقم</dd></div>
+        <div><dt>اسم المستخدم</dt><dd id="dash-user">—</dd></div>
+        <div><dt>الجهاز الذي وافق</dt><dd id="dash-device">—</dd></div>
+        <div><dt>وقت الموافقة</dt><dd id="dash-approved">—</dd></div>
+        <div><dt>هذا المتصفح</dt><dd id="dash-browser">—</dd></div>
+        <div><dt>عنوان IP</dt><dd id="dash-ip">—</dd></div>
+        <div><dt>تنتهي الجلسة</dt><dd id="dash-expires">—</dd></div>
+        <div><dt>ملف تعريف الجلسة</dt><dd>HttpOnly · SameSite=Strict</dd></div>
+      </dl>
+      <div class="row-actions">
+        <button class="btn btn-danger" id="btn-logout" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
+          تسجيل الخروج
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      مشروع رقم 6 — <strong>تسجيل دخول باستخدام QR</strong> · إعداد الطالب: <strong>حسين عبد الأمير</strong>
+    </div>
+    <div class="footer-meta">
+      <span>عنوان الخادم للتطبيق: <code id="lan-url">—</code></span>
+      <button class="link-btn" id="btn-get-app" type="button" hidden>تحميل تطبيق Android</button>
+      <a href="monitor.html">مراقبة الأحداث الأمنية</a>
+    </div>
+  </footer>
+
+  <dialog class="app-dialog" id="app-dialog" aria-labelledby="app-dialog-title">
+    <h2 id="app-dialog-title">تثبيت تطبيق «دخول آمن QR»</h2>
+    <p class="muted">امسح هذا الرمز بكاميرا هاتفك (المتصل بشبكة Wi-Fi نفسها) لتنزيل التطبيق، ثم افتح الملف واسمح بالتثبيت.</p>
+    <div class="qr-frame small"><img id="apk-qr" alt="رمز QR لتنزيل التطبيق" width="200" height="200"></div>
+    <p class="apk-url"><code id="apk-url">—</code></p>
+    <div class="row-actions">
+      <a class="btn btn-primary" id="apk-link" href="download/app.apk" download>تنزيل مباشر</a>
+      <button class="btn btn-ghost" id="btn-close-app" type="button">إغلاق</button>
+    </div>
+  </dialog>
+
+  <noscript><div class="noscript">هذه الصفحة تحتاج إلى تفعيل JavaScript.</div></noscript>
+</body>
+</html>

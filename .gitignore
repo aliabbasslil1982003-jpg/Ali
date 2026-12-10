@@ -1,0 +1,18 @@
+# Only the server side is published (server, web page, APK, deployment files).
+/*
+!/.gitignore
+!/.dockerignore
+!/.gitattributes
+!/Dockerfile
+!/README.md
+!/backend_service/
+!/web_demo/
+!/documentation/
+/documentation/*
+!/documentation/apk/
+
+backend_service/.dart_tool/
+backend_service/build/
+backend_service/data/
+*.db
+*.db-*
