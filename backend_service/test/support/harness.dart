@@ -21,6 +21,7 @@ class Harness {
     String? publicUrl,
     String tunnel = 'off',
     String? apkPath,
+    bool trustProxy = false,
   }) async {
     final clock = FakeClock(DateTime.now().toUtc());
     final app = QrLoginServer(
@@ -36,6 +37,7 @@ class Harness {
         publicUrl: publicUrl,
         tunnel: tunnel,
         apkPath: apkPath,
+        trustProxy: trustProxy,
       ),
       clock: clock,
     );

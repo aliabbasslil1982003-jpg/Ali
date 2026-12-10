@@ -79,9 +79,9 @@ class Api {
         'serverId': serverId,
         'qrTtlSeconds': config.qrTtl.inSeconds,
         'https': config.https,
-        'publicUrl': publicUrl(),
+        'publicUrl': _publicFor(req),
         'lanUrls': lanUrls(),
-        'apk': _apkInfo,
+        'apk': _apkInfo(req),
       });
     });
 
@@ -347,13 +347,13 @@ class Api {
   /// download link so a phone can install the app by scanning the screen.
   /// Evaluated per request so a rebuilt APK — or a new network — is picked up
   /// without a restart.
-  Map<String, Object?> get _apkInfo {
+  Map<String, Object?> _apkInfo(Request req) {
     final path = config.apkPath;
     final file = path == null ? null : File(path);
     if (file == null || !file.existsSync()) return {'available': false};
     final lan = lanUrls();
     // The internet address works for every phone (Wi-Fi or mobile data).
-    final base = publicUrl() ?? (lan.isEmpty ? null : lan.first);
+    final base = _publicFor(req) ?? (lan.isEmpty ? null : lan.first);
     final url = base == null ? null : '$base$apkRoute';
     return {
       'available': true,
@@ -375,7 +375,7 @@ class Api {
   /// The app additionally finds the server on the LAN by its server id, so
   /// preferring the internet address never prevents local operation.
   String _reachableOrigin(Request req) {
-    final public = publicUrl();
+    final public = _publicFor(req);
     if (public != null) return public;
     final scheme = _scheme(req);
     final host = requestHost(req, trust) ?? '';
@@ -387,6 +387,19 @@ class Api {
     final lan = lanUrls();
     if (lan.isNotEmpty) return lan.first;
     return host.isEmpty ? '$scheme://localhost:${config.port}' : '$scheme://$host';
+  }
+
+  /// The internet address of this server: the verified tunnel address or
+  /// `--public-url`, or — on a hosting platform whose HTTPS proxy is trusted
+  /// (`--trust-proxy`) — the public HTTPS name the visitor used. Any cloud
+  /// host therefore works without configuring its address. Null on a plain
+  /// LAN server.
+  String? _publicFor(Request req) {
+    final fixed = publicUrl();
+    if (fixed != null) return fixed;
+    if (!trust.trustProxy || _scheme(req) != 'https') return null;
+    final origin = 'https://${requestHost(req, trust) ?? ''}';
+    return QrSessionService.originPattern.hasMatch(origin) ? origin : null;
   }
 
   static const apkRoute = '/download/app.apk';

@@ -1,5 +1,9 @@
+import 'dart:convert';
+
 import 'package:qr_login_backend/qr_login_backend.dart';
 import 'package:test/test.dart';
+
+import 'support/harness.dart';
 
 /// Permanent cloud hosting (Render): the server must take its port and its
 /// fixed HTTPS address from the platform, trust the platform's proxy, and
@@ -72,6 +76,41 @@ void main() {
       expect(a.serverId, isNot(b.serverId));
       a.close();
       b.close();
+    });
+  });
+
+  group('any cloud host behind an HTTPS proxy (no address configured)', () {
+    const viaProxy = {
+      'x-forwarded-proto': 'https',
+      'x-forwarded-host': 'qr-login-p06-abc123.b4a.run',
+      'x-forwarded-for': '203.0.113.9',
+    };
+
+    test('the public address is the HTTPS name the visitor used', () async {
+      final h = await Harness.start(trustProxy: true);
+      addTearDown(h.close);
+      final info = jsonDecode((await h.client.get(h.uri('/api/v1/info'), headers: viaProxy)).body);
+      expect(info['publicUrl'], 'https://qr-login-p06-abc123.b4a.run');
+
+      final res = await h.client.post(h.uri('/api/v1/qr/sessions'), headers: viaProxy);
+      expect(res.statusCode, 201);
+      final payload = (jsonDecode(res.body) as Map)['qrPayload'] as String;
+      expect(payload, startsWith('QRL2|https://qr-login-p06-abc123.b4a.run|'));
+    });
+
+    test('plain HTTP or an untrusted proxy never produces a public address', () async {
+      final trusted = await Harness.start(trustProxy: true);
+      addTearDown(trusted.close);
+      final http = await trusted.client.get(
+        trusted.uri('/api/v1/info'),
+        headers: {...viaProxy, 'x-forwarded-proto': 'http'},
+      );
+      expect(jsonDecode(http.body)['publicUrl'], isNull);
+
+      final lan = await Harness.start();
+      addTearDown(lan.close);
+      final forged = await lan.client.get(lan.uri('/api/v1/info'), headers: viaProxy);
+      expect(jsonDecode(forged.body)['publicUrl'], isNull, reason: 'headers ignored without --trust-proxy');
     });
   });
 }
