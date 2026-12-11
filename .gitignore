@@ -4,6 +4,8 @@
 !/.dockerignore
 !/.gitattributes
 !/Dockerfile
+!/render-build.sh
+!/render-start.sh
 !/README.md
 !/backend_service/
 !/web_demo/
